@@ -268,7 +268,7 @@ My priority would be to improve reliability and security before enabling the sys
 
 -> Demo
 
-Live application:
+Live application:https://smartdoc-invoice-verifier-izddpzpvjehqotvj2adpef.streamlit.app/
 
 Demo video:
 
