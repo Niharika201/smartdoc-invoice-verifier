@@ -1,10 +1,10 @@
--> SmartDoc Invoice Verifier
+## The Invoice That Almost Got Paid: Maram Niharika Yadav
 
 Associate Developer — Early Careers Hiring Challenge
 
 An AI-assisted invoice processing application that extracts supplier invoice information, validates financial calculations, detects duplicates and supports controlled human approval.
 
--> The problem, in my words
+## The problem, in my words
 
 The city council receives hundreds of supplier invoices every week as PDFs and scanned documents. Accounts payable staff manually enter invoice information into their payment system, which is time-consuming and creates opportunities for errors.
 
@@ -14,7 +14,7 @@ I understood that the challenge was not simply to extract text from invoices. Th
 
 My solution combines AI extraction, deterministic validation, duplicate detection and human review to reduce the risk of incorrect or duplicate approvals.
 
--> Questions I asked (and the answers), and questions I'd still ask
+## Questions I asked (and the answers), and questions I'd still ask
 
 Before development, I asked the hiring team about:
 
@@ -27,9 +27,7 @@ I proceeded using documented assumptions where answers were unavailable.
 
 Additional questions include supplier identification, purchase order matching, approval permissions, accounting system integration and document retention policies.
 
-Detailed questions and assumptions are available in [Questions & Assumptions](docs/QUESTIONS_AND_ASSUMPTIONS.md).
-
--> Assumptions I made
+## Assumptions I made
 
 - Only synthetic invoices are used for development and demonstration.
 - The prototype primarily supports English-language invoices.
@@ -41,9 +39,9 @@ Detailed questions and assumptions are available in [Questions & Assumptions](do
 - Duplicate invoices and unresolved validation errors must prevent approval.
 - Approval records a decision within the prototype and does not initiate an actual payment.
 
--> What I built and how to run it
+## What I built and how to run it
 
-  Core features
+### Core features
 
 - Invoice upload and original document preview.
 - AI-powered structured invoice extraction.
@@ -60,21 +58,22 @@ Detailed questions and assumptions are available in [Questions & Assumptions](do
 - Persistent invoice history.
 - Dashboard showing approved invoice counts and values.
 
--> Technology stack
+## Technology Stack
 
-| Technology        | Purpose                               |
-| Python            | Application and business logic        |
-| Streamlit         | Web application interface             |
-| Google Gemini     | Primary AI invoice extraction         |
-| PyMuPDF           | PDF preview and local text extraction |
-| Tesseract OCR     | Scanned document text extraction      |
-| pytesseract       | Python integration with Tesseract     |
-| Pillow            | Image processing                      |
-| SQLite            | Invoice approval history              |
-| python-dotenv     | Environment variable management       |
-| Git and GitHub    | Version control                       |
+| Technology | Purpose |
+| --- | --- |
+| Python | Application and business logic |
+| Streamlit | Web application interface |
+| Google Gemini | Primary AI invoice extraction |
+| PyMuPDF | PDF preview and local text extraction |
+| Tesseract OCR | Scanned document text extraction |
+| pytesseract | Python integration with Tesseract |
+| Pillow | Image processing |
+| SQLite | Invoice approval history |
+| python-dotenv | Environment variable management |
+| Git and GitHub | Version control |
 
--> Application workflow
+### Application workflow
 
 1. The clerk uploads a supplier invoice.
 2. The application checks whether the document has already been approved.
@@ -89,11 +88,12 @@ Detailed questions and assumptions are available in [Questions & Assumptions](do
 
 Invoices with unresolved errors or duplicate matches remain blocked.
 
--> Project structure
+## Project structure
 
-
-Smart_Docs_Challenge/
+```text
+smartdoc-invoice-verifier/
 ├── app.py
+├── extractor.py
 ├── local_extractor.py
 ├── hybrid_extractor.py
 ├── validator.py
@@ -104,59 +104,59 @@ Smart_Docs_Challenge/
 ├── test_reviewer.py
 ├── test_local.py
 ├── test_ocr.py
+├── invoice_dataset/
 ├── docs/
 │   ├── VERIFICATION_LOG.md
 │   └── QUESTIONS_AND_ASSUMPTIONS.md
 ├── requirements.txt
+├── packages.txt
+├── .env.example
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
 
--> Installation and setup
+## Installation and setup
 
- 1. Clone the repository
+1. Clone the repository:
 
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Smart_Docs_Challenge
+   ```powershell
+   git clone https://github.com/Niharika201/smartdoc-invoice-verifier.git
+   cd smartdoc-invoice-verifier
+   ```
 
- 2. Create a virtual environment
+2. Create and activate a virtual environment (Windows PowerShell):
 
-python -m venv .venv
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-Activate the environment on Windows PowerShell:
+3. Install Python dependencies:
 
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-.\.venv\Scripts\Activate.ps1
+4. Configure Gemini AI: copy `.env.example` to `.env` and configure `GEMINI_API_KEY` and `GEMINI_MODEL` using your own credentials. Never commit `.env`.
 
+5. Install Tesseract OCR. The default Windows executable path is `C:\Program Files\Tesseract-OCR\tesseract.exe`.
 
- 3. Install Python dependencies
+6. Initialize the database:
 
+   ```powershell
+   python database.py
+   ```
 
-python -m pip install -r requirements.txt
+7. Run the application:
 
+   ```powershell
+   python -m streamlit run app.py
+   ```
 
- 4. Configure Gemini AI
+Open the local application at [http://localhost:8501](http://localhost:8501).
 
- 5. Install Tesseract OCR
-
-C:\Program Files\Tesseract-OCR\tesseract.exe
-
- 6. Initialize the database
-
-
-python database.py
-
-
-7. Run the application
-
-
-python -m streamlit run app.py
-
-Open the local application in a browser:
-
-http://localhost:8501
-
--> Design choices
+### Design choices
 
 I selected Streamlit to prioritize a working application and reliable invoice processing rather than spending excessive time building a complex frontend.
 
@@ -168,12 +168,12 @@ SQLite provides a lightweight way to demonstrate persistent approval history and
 
 The final approval decision remains with a human clerk.
 
-
--> Invoice verification
+## How I checked it works
 
 Eight synthetic invoices were tested, covering standard documents, alternative layouts, scans, duplicate submissions, incorrect totals, missing fields, blurry images and multipage invoices.
 
 | Test invoice          | Outcome                |
+| --- | --- |
 | Clean invoice         | Approved               |
 | Different layout      | Corrected and approved |
 | Scanned invoice       | Approved               |
@@ -189,9 +189,10 @@ The total approved invoice value in the demonstration database was GBP 2,184.00.
 
 These results describe approval outcomes rather than perfect automatic extraction accuracy.
 
--> Automated tests
+### Automated tests
 
 | Test suite                       |   Result       |
+| --- | --- |
 | Invoice validation               |   6/6 passed   |
 | Database and duplicate detection |   9/9 passed   |
 | Manual review and correction     |   6/6 passed   |
@@ -199,25 +200,26 @@ These results describe approval outcomes rather than perfect automatic extractio
 
 Running the automated tests:
 
--python test_validator.py
--python test_database.py
--python test_reviewer.py
-
+```powershell
+python test_validator.py
+python test_database.py
+python test_reviewer.py
+```
 
 Additional extraction testing:
 
-
+```powershell
 python test_local.py
 python test_ocr.py
-
+```
 
 The detailed verification log includes extraction failures, manual corrections and the methods used to check invoice information.
 
-See [Verification Log](docs/VERIFICATION_LOG.md).
-
--> Known limitations
+### Known limitations
 
 - Gemini API availability and free-tier quota restrictions affected testing.
+- Gemini currently returns a 403 error in the cloud environment; the application uses local PDF extraction or OCR as a fallback.
+- SQLite storage on Streamlit Community Cloud may reset after restarts or redeployment.
 - Local extraction is sensitive to unfamiliar document layouts.
 - Poor-quality images can result in incomplete OCR extraction.
 - Some invoices require manual corrections.
@@ -227,7 +229,7 @@ See [Verification Log](docs/VERIFICATION_LOG.md).
 - The prototype does not connect to a real payment system.
 - Production authentication and role-based access controls are outside the current scope.
 
--> How I used AI tools
+## How I used AI tools
 
 I used ChatGPT as a development assistant throughout the challenge.
 
@@ -249,12 +251,10 @@ When Gemini became unavailable because of service and quota restrictions, I intr
 
 AI-generated code and suggestions were evaluated through local execution and testing. I remain responsible for understanding and explaining the submitted implementation.
 
-->AI conversation transcript:https://chatgpt.com/share/6b2a7dc2-4c20-83ec-8ee5-f235ca1716f2
+**AI conversation transcript:** [View conversation](https://chatgpt.com/share/6b2a7dc2-4c20-83ec-8ee5-f235ca1716f2)
 
--> What I'd do next with more time
+## What I'd do next with more time
 
-- Improve OCR preprocessing for blurry and rotated documents.
-- Improve extraction across unfamiliar and multipage invoice layouts.
 - Add field-level confidence indicators and source references.
 - Expand automated extraction and integration testing.
 - Integrate with existing council accounting systems.
@@ -266,14 +266,8 @@ AI-generated code and suggestions were evaluated through local execution and tes
 
 My priority would be to improve reliability and security before enabling the system to process real financial documents.
 
--> Demo
+## Demo
 
-Live application:https://smartdoc-invoice-verifier-izddpzpvjehqotvj2adpef.streamlit.app/
-
-Demo video:
-
-
-
-
-
-Author:Maram Niharika Yadav
+1. [GitHub repository](https://github.com/Niharika201/smartdoc-invoice-verifier)
+2. [Live application](https://smartdoc-invoice-verifier-izddpzpvjehqotvj2adpef.streamlit.app/)
+3. [Demo video](https://drive.google.com/file/d/1aFE5AIK7t7B7Wag9JEklDMNii9-a2pOp/view?usp=sharing)
